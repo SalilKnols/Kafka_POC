@@ -2,7 +2,7 @@
 
 A full-stack Proof of Concept (POC) demonstrating real-time monitoring and administrative capabilities over an Apache Kafka cluster. It uses a **Spring Boot** backend to interact with Kafka via `AdminClient`, `KafkaProducer`, `KafkaConsumer`, and `KafkaStreams`, paired with a reactive **Angular 17+** frontend to visualize metrics and manage topics.
 
-## 🌟 Key Features
+##  Key Features
 - **Topics Management**: Create, view, and delete Kafka topics directly from the UI.
 - **Traffic Simulator**: Manually trigger mock events (Success or Failure) to simulate real-world traffic.
 - **Dead Letter Queue (DLQ)**: Failed events are automatically retried and then routed to a Dead Letter Queue (`events-dlt`), demonstrating fault-tolerance.
@@ -12,7 +12,7 @@ A full-stack Proof of Concept (POC) demonstrating real-time monitoring and admin
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 - **Backend**: Java 17, Spring Boot 3, Spring Kafka, Kafka Streams, Spring Security (JWT)
 - **Frontend**: Angular 17+ (Standalone Components), RxJS for data polling, Vanilla CSS for styling
 - **Infrastructure**: Docker, Docker-compose (Bitnami Kafka & Zookeeper)
@@ -20,7 +20,7 @@ A full-stack Proof of Concept (POC) demonstrating real-time monitoring and admin
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 Before you begin, ensure you have the following installed on your machine:
 1. **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (to run Kafka and Zookeeper)
 2. **[Java 17](https://adoptium.net/)** (to run the Spring Boot backend)
@@ -29,7 +29,7 @@ Before you begin, ensure you have the following installed on your machine:
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 Follow these steps to run the complete stack locally.
 
@@ -93,8 +93,7 @@ We use Docker to spin up the local Kafka cluster quickly.
    - Observe the "Consumer Lag" table to see exactly how far behind the consumer group (`events-group`) is per partition. 
 
 ---
-
-## 🧪 Testing the APIs with Postman
+##  Testing the APIs with Postman
 If you'd rather interact with the backend programmatically instead of the UI, use the provided Postman collection.
 
 1. Open Postman.
