@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Kafka POC Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "auth", "login" ]
+        }
+      }
+    },
+    {
+      "name": "Metrics - Live",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt_token}}" } ],
+        "url": {
+          "raw": "http://localhost:8080/api/metrics/live",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "metrics", "live" ]
+        }
+      }
+    },
+    {
+      "name": "Events - Simulate Success",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt_token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"SUCCESS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/events/simulate",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "events", "simulate" ]
+        }
+      }
+    },
+    {
+      "name": "Events - Simulate Failure",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt_token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"FAILURE\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/events/simulate",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "events", "simulate" ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Topics List",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt_token}}" } ],
+        "url": {
+          "raw": "http://localhost:8080/api/admin/topics",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "admin", "topics" ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Create Topic",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{jwt_token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"new-test-topic\",\n    \"partitions\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/topics",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "8080",
+          "path": [ "api", "admin", "topics" ]
+        }
+      }
+    }
+  ]
+}
